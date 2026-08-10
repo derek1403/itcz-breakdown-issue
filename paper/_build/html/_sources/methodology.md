@@ -102,8 +102,8 @@ u'_n &\leftarrow \mathcal{L}\left(u'_n\right),
 $$
 
 with $u'_0 = 0$ for the standard experiment and $\mathcal{L}$ an optional
-channel-locking operator used only in the mechanism-denial experiments
-(Section 2.5). The loop is sketched in Fig. 1. Three properties make this
+projection that sets designated channels of the perturbation to zero, used
+only in the mechanism-denial experiments (Section 2.5). The loop is sketched in Fig. 1. Three properties make this
 scheme suitable:
 
 ![Fig. 1](pic/fig_method_schematic.png)
@@ -216,8 +216,8 @@ i.e., an ITCZ-scale zonally elongated ellipse spanning roughly 5–25°N and a
 wide Pacific sector (Fig. 2b; its meridional cross-section in Fig. 2d). An
 alternative cosine-lobe envelope, adapted from the forcing construction of
 Hakim and Masanam (2024), was also tested; the character of the breakdown is
-the same under both (the amplitude scales with the net delivered heating),
-and the comparison is given in Appendix B.
+the same under both, and the amplitude differs only in proportion to the net
+delivered heating; the controlled comparison is given in Appendix B.1.
 
 ![Fig. 2](../outputs/JAS/pangu24_Deep_2.5Kday_gauss/heating_dist_check.png)
 
@@ -261,17 +261,17 @@ is overdriven and the clean roll-up degrades.
 
 The headline experiment and its mechanism-denial variants form a four-step
 suite, distinguished by the initial perturbation, the forcing, and the
-locking operator $\mathcal{L}$:
+constraint $\mathcal{L}$:
 
 | Step | Name | $u'_0$ | Forcing | $\mathcal{L}$ (per step) |
 |---|---|---|---|---|
-| 1 | Standard breakdown | 0 | sustained heating | none |
-| 2 | Moisture locking | 0 | sustained heating | moisture channels of $u' \to 0$ |
-| 3 | Moisture-only initialization | day-7 moisture anomaly from Step 1 | none | none |
-| 4 | Wind locking | day-7 moisture anomaly | persistent moisture source | wind channels of $u' \to 0$ |
+| 1 | Standard breakdown | 0 | sustained heating | identity |
+| 2 | Moisture denial | 0 | sustained heating | $q' \to 0$ |
+| 3 | Moisture-only initialization | day-7 moisture anomaly from Step 1 | none | identity |
+| 4 | Wind denial | day-7 moisture anomaly | persistent moisture source | $(u', v') \to 0$ |
 
-The locking operator acts on the *perturbation*, zeroing the designated
-channels after every step, so that (for example) in Step 2 the model always
+$\mathcal{L}$ acts on the *perturbation*, zeroing the designated channels
+after every step, so that (for example) in Step 2 the model always
 sees the background moisture field: any moisture–dynamics feedback is denied
 while the thermal forcing proceeds untouched. Steps 3 and 4 probe the
 converse: whether a moisture anomaly alone (with and without the winds it
@@ -283,10 +283,12 @@ control* — the identical experiment on the DJF climatology, which tests
 whether the response is set by the background ITCZ rather than by the
 forcing; (ii) an *external-mode versus boundary-layer heating* pair,
 which places the heating either in the barotropic (external) vertical mode or
-in the boundary layer alone (Section 3.4; Appendix B.5); (iii) an *amplitude
+in the boundary layer alone, together with a ladder that thins the heated
+boundary layer from the full column to the 1000-hPa level alone
+(Section 3.4; Appendix B.5–B.6); (iii) an *amplitude
 sweep* ($0.5 - 10 \mathrm{K} \cdot \mathrm{day^{-1}}$; Appendix B.2); and (iv) a *time-step control* repeating
-Step 1 with the 6-h Pangu operator (Section 3.6). The full suite is run on
-both Pangu and FCNv2.
+Step 1 with the 6-h operator, on both Pangu and FCNv2 (Section 3.6;
+Appendix D). The full suite is run on both Pangu and FCNv2.
 
 ## 2.6 Diagnostics
 

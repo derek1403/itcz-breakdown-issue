@@ -1,0 +1,20 @@
+# Per-experiment manifest (authoritative variable setup for this spec).
+# Shared defaults (paths, plot, forcing geometry, device) come from the root config.yaml;
+# this file overrides only what varies. Run:  scripts/run_stepN.py --exp <this dir>
+#
+# FCNv2 counterpart of pangu6_Deep_2.5Kday_gauss (Appendix D): identical in every
+# field except `model`, so the 6-h operator comparison is model-only. The existing
+# fcnv2_Deep_2.5Kday_gauss spec is a 7-day pulse (forcing_days: 7) and therefore
+# pairs with pangu6_Deep_2.5Kday_gauss_pulse7d, not with the sustained Fig. D1 run.
+model: fcnv2
+step_hours: 6
+background: JAS
+driver:
+  n_days: 16
+  forcing_days: 20
+  save_every: 1
+  clip_moisture: false
+forcing:
+  heat_type: Deep
+  amp_K_per_day: 2.5
+  method: gauss          # horizontal forcing: gauss (cos not yet ported to main forcing.py)

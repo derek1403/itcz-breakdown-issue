@@ -322,10 +322,16 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-seasonal-control">B.3 Seasonal control</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-vertical-profile-sensitivity">B.4 Vertical-profile sensitivity</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-boundary-pathway-check-external-mode-versus-boundary-layer-heating">B.5 Boundary-pathway check: external-mode versus boundary-layer heating</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-how-thin-may-the-heated-layer-be">B.6 How thin may the heated layer be?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-the-moisture-seeded-run-vortex-by-vortex">B.7 The moisture-seeded run, vortex by vortex</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-c-the-augustseptember-2023-event">Appendix C: The August–September 2023 event</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-d-24-h-versus-6-h-operator-panels">Appendix D: 24-h versus 6-h operator panels</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-d-24-h-versus-6-h-operator-panels">Appendix D: 24-h versus 6-h operator panels</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fcnv2-at-the-same-6-h-step">FCNv2 at the same 6-h step</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vortex-following-diagnostics-for-the-6-h-run">Vortex-following diagnostics for the 6-h run</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -339,28 +345,35 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="appendices">
 <h1>Appendices<a class="headerlink" href="#appendices" title="Link to this heading">#</a></h1>
-<div class="highlight-說明 notranslate"><div class="highlight"><pre><span></span>附錄四部分（依你指示改版：inverse 圖已移除；cos vs 高斯的比較放進 B.1，
-註明 cos 版源自 Hakim &amp; Masanam 的做法、結論是無明顯差異）：
-A. 方法驗證 —— 漂移去除的精確性（單元測試）、垂直加熱剖面、Pangu 積分 TCWV vs
-   FCNv2 原生 TCWV 通道一致性（RMSE ~3.6 kg/m²）。
-   ⚠ 原 Fig. A1（aux/verification 的 forcing ellipse）已依你指示移除：那個水平加熱範圍
-   只被 aux 的驗證流程用過、從未用於任何 output run（且疑似長不出渦旋，待確認），
-   用它說明 output run 的水平加熱會誤導。實際使用的加熱一律以各 run 資料夾內的
-   heating_dist_check.png 與正文 Fig. 2 為準。
-B. 敏感性圖庫 —— B.1 水平包絡 cos vs 高斯；B.2 振幅掃描（⚠ 舊圖已撤換：原
-   `figs/sweep/pangu/timeseries_amps.png` 出自 sweep_fcnv2_fast.py，資料夾名取自
-   --model 參數（=pangu），但圖題是腳本裡寫死的 &quot;fcnv2 paperDJF&quot; 字串——不論真跑
-   哪個模型都印這行；且設定為 paperDJF 冬季背景 + 舊 cos 加熱 + 7 天脈衝 +
-   振幅 3/5/7，與主線 JAS+高斯+持續+2.5 全不匹配，撐不起 §3.3 的振幅論述。
-   已補跑正確設定的掃描：pangu24+JAS+gauss+持續，振幅 0.5/1/2.5/5/10（2.5 重用
-   主線 run），新圖 pic/figB2_amp_sweep.png）；B.3 DJF 季節對照面板；
-   B.4 垂直分布四組疊圖 + 500 hPa 高度場對照（z&#39;₅₀₀ 服從第三個泛函：柱積分
-   ∫Q dp——uniform 1.00 &gt; Deep 0.64 &gt; Shallow 0.45 ≫ Strat 0.00，解釋了為何
-   三者相似、唯 Stratiform 不同）；B.5 EX/BL 邊界通道檢驗（你要求補回的
-   day12 圖 + 垂直模態投影公式 ∫−(∂Q/∂z)Ψ₀dz ≈ Q_B，放附錄因為 §3.4 已證明
-   柱投影不是控制低層 strip 的泛函，但它是對學到的算子很好的物理檢驗）。
-C. 次要觀測事件 —— 2023 年 8–9 月 Saola/Haikui/Kirogi(+Yun-yeung)。
-D. 24h vs 6h 完整面板。
+<div class="highlight-說明 notranslate"><div class="highlight"><pre><span></span>附錄四部分。2026-07-23 改版重點：
+A. 方法驗證 —— A1/A2/A3 三張全部重繪（粗體；A1 補上第四條 uniform 剖面，
+   舊圖只有三條卻聲稱四條；A2 改成單欄三列、row1+row2 共用 colorbar、row3
+   自己一個、經度只標最下面一列；A3 風標移到圖下方，不再壓到標題）。
+B. 敏感性圖庫 —— 每張渦度演變圖都補上對應的水氣演變圖（B.1 的 B5/B6、
+   B.3 的 B9）；新增 B.6 邊界層厚度階梯（B14）。
+   2026-07-24：B14/B15/B16 三張階梯各加一階「2 m 地面溫度加熱」（Pangu
+   surface t2m / FCNv2 channel 4），且 B15、B16 補齊 0.1 K/day，三張都變成
+   7 列 × 2 欄。每格右下角標 max|z&#39;_500|，讓低於一條等值線的格子仍可量化
+   （FCNv2 0.1 K/day 整欄 ~5 m，就是結果本身）。新結論兩點：(1) 只加熱 2 m
+   溫度、完全不給任何一層柱熱量，Pangu 仍重現全柱型態 corr 0.96–0.97；
+   (2) FCNv2 的 EX–BL 破裂會隨振幅變大，0.1 時 0.83、0.5 時 0.60。
+   2026-07-24（第二批）：新增「跟著渦旋走」的 ζ&#39;₈₅₀ / TCWV&#39; 時序三張——
+   B10（DJF，接在 B.3 的 B9 之後）、新增 §B.7 的 B17（step 3）、D7（Pangu 6h）。
+   位置都跟著各自的 run 走；因為插了 B10，原 B10–B15 全部往後挪成 B11–B16，
+   正文的 Fig. B11/B12 已改成 B12/B13。三張都是在「渦度極大值定義的中心」讀
+   渦度與水氣，兩條曲線指同一個移動點；只畫手標的日子，不畫 unmarked（band-max）。
+   D7 原有的兩個誤標（day4 vortex1、day9 vortex5）已由作者於
+   track_eye_pangu6_filmstrip.md 移除、圖已重跑。
+C. 次要觀測事件 —— 不變。
+D. 24h vs 6h —— 補上兩者的水氣面板，並新增 FCNv2 6h 對照（D5–D6）。
+   ⚠ 舊 D7（Pangu vs FCNv2 peak 時序）已移除：FCNv2 不長渦旋，peak-ζ&#39; 比較無意義。
+⚠ 編號規則：附錄圖已全部改成各附錄內連號（原 B1a/B1b/B1c/B1d → B1–B4 等）。
+   正文只引用到舊 Fig. B5/B6，已改成 Fig. B12/B13；圖檔名一律改用內容命名
+   （panels_vort_env_gauss.png 之類），不再把圖號寫進檔名，避免再次對不上。
+⚠ B.1 改用真正受控的包絡比較：舊圖用的 outputs/paperJAS/ 其實是「背景場建法」
+   不同的高斯 run（paper* = Hakim &amp; Masanam 式背景，不是加熱包絡），撐不起
+   餘弦 vs 高斯的論述；已換成 aiforum_repro 只差包絡的那兩個 run，數字一併更正
+   （渦度差 19% 而非「兩倍」；餘弦是單一正瓣、不是正負交替）。詳見 FIGURES_TODO.md。
 </pre></div>
 </div>
 <section id="appendix-a-method-verification">
@@ -368,8 +381,8 @@ D. 24h vs 6h 完整面板。
 <p>The perturbation framework rests on the exactness of the drift removal and on
 the physical fidelity of the forcing construction; both are verified
 independently of the scientific experiments.</p>
-<p><em>Recurrence and locking.</em> The re-centering recurrence and the channel-locking
-operator <span class="math notranslate nohighlight">\(\mathcal{L}\)</span> are verified exactly against hand-computed sequences
+<p><em>Recurrence and channel zeroing.</em> The re-centering recurrence and the
+projection <span class="math notranslate nohighlight">\(\mathcal{L}\)</span> are verified exactly against hand-computed sequences
 on a mock operator and miniature grid (unit tests in
 <code class="docutils literal notranslate"><span class="pre">aux/tests/test_driver_math.py</span></code>): the implementation reproduces
 <span class="math notranslate nohighlight">\(u'_n = M(u_0+u'_{n-1}+f_n) - M(u_0)\)</span> and the zeroing semantics of Steps 2
@@ -379,19 +392,31 @@ production run is documented, per run, by the <code class="docutils literal notr
 generated in each run directory, and for the headline configuration in
 Fig. 2 of the main text. The four vertical profiles available to the
 sensitivity experiments of Section 3.3 are shown in Fig. A1.</p>
-<p><img alt="Fig. A1" src="_images/03_vertical_profiles.png" /></p>
-<p><em>Fig. A1: Vertical heating profiles (Deep, stratiform, shallow, uniform).</em></p>
+<p><img alt="Fig. A1" src="_images/figA1_vprofiles.png" /></p>
+<p><em>Fig. A1: The four normalized vertical heating profiles <span class="math notranslate nohighlight">\(V(p)\)</span> — Deep,
+Shallow, uniform, and Stratiform — as generated by the production forcing
+code (<code class="docutils literal notranslate"><span class="pre">src/itcz/experiment/forcing.py</span></code>) on the Pangu levels. Deep and
+Shallow are the sine pair; uniform is constant over 1000–200 hPa; Stratiform
+heats aloft and cools below, so its column integral vanishes.</em></p>
 <p><em>Cross-model moisture consistency.</em> Pangu’s diagnosed
 <span class="math notranslate nohighlight">\(\mathrm{TCWV}=g^{-1}\!\int q\,dp\)</span> agrees with FCNv2’s native TCWV channel on
 identical states to RMSE <span class="math notranslate nohighlight">\(\approx 3.6\ \mathrm{kg} \cdot \mathrm{m^{-2}}\)</span> (Fig. A2), validating
 cross-model comparison of moisture responses.</p>
-<p><img alt="Fig. A2" src="_images/04_tcwv_agreement.png" /></p>
-<p><em>Fig. A2: Integrated q (Pangu) versus native TCWV channel (FCNv2).</em></p>
+<p><img alt="Fig. A2" src="_images/figA2_tcwv_agreement.png" /></p>
+<p><em>Fig. A2: (a) Pangu’s integrated <span class="math notranslate nohighlight">\(g^{-1}\!\int q\,dp\)</span>, (b) FCNv2’s native
+TCWV channel, and (c) their difference, all on the same RAGASA initial
+condition. Panels (a) and (b) share one colour scale; the difference carries
+its own. RMSE <span class="math notranslate nohighlight">\(= 3.56\)</span>, bias <span class="math notranslate nohighlight">\(= 0.43\ \mathrm{kg} \cdot \mathrm{m^{-2}}\)</span>; the
+residual is concentrated over steep terrain, not over the tropical ocean
+where the experiments live.</em></p>
 <p><em>Background as-run.</em> The full JAS background state of the headline run is
 documented in Fig. A3; the heating actually applied is Fig. 2 of the main
 text.</p>
 <p><img alt="Fig. A3" src="_images/ic_JAS_check.png" /></p>
-<p><em>Fig. A3: JAS 1979–2019 climatological background (vorticity and TCWV).</em></p>
+<p><em>Fig. A3: JAS 1979–2019 climatological background state used as <span class="math notranslate nohighlight">\(u_0\)</span>:
+column water vapour (shaded) with the 850-hPa wind (vectors; key below the
+panel). The monsoon trough and the Pacific ITCZ moisture band that host the
+breakdown are both present in the frozen background.</em></p>
 </section>
 <section id="appendix-b-sensitivity-gallery">
 <h2>Appendix B: Sensitivity gallery<a class="headerlink" href="#appendix-b-sensitivity-gallery" title="Link to this heading">#</a></h2>
@@ -399,26 +424,48 @@ text.</p>
 <h3>B.1 Horizontal envelope: Gaussian versus cosine lobes<a class="headerlink" href="#b-1-horizontal-envelope-gaussian-versus-cosine-lobes" title="Link to this heading">#</a></h3>
 <p>Two horizontal envelopes were tested for the heating of Section 2.4: the
 separable Gaussian used throughout the paper, and an alternative built from
-zonal lobes <span class="math notranslate nohighlight">\(\cos\!\left(8(\phi-10^\circ)\right)\)</span> under a Gaspari–Cohn
-zonal envelope, adapted from the forcing construction of Hakim and Masanam
-(2024). Their footprints are compared in Figs. B1a–b, and the resulting
-<span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> evolutions in Figs. B1c–d: the breakdown proceeds in the same
+a meridional lobe <span class="math notranslate nohighlight">\(\cos\!\left(8(\phi-10^\circ)\right)\)</span>, truncated at its
+first zero crossing, under a Gaspari–Cohn zonal envelope — the forcing
+construction of Hakim and Masanam (2024). Both are single-signed and
+normalized to unit peak; the Gaussian covers about <span class="math notranslate nohighlight">\(15\%\)</span> more
+area-weighted footprint. The comparison is controlled: the two runs
+(<code class="docutils literal notranslate"><span class="pre">aux/investigation/aiforum_repro</span></code>, from <code class="docutils literal notranslate"><span class="pre">1_run_pangu_gauss.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">1_run_pangu.py</span></code>) share their initial condition, vertical profile,
+amplitude, re-centering scheme and length, and differ <em>only</em> in the
+horizontal envelope.</p>
+<p>Their footprints are compared in Figs. B1–B2, the resulting
+<span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> evolutions in Figs. B3–B4, and the companion <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span>
+evolutions in Figs. B5–B6. The breakdown proceeds in the same
 way in both — same poleward-flank band, same roll-up into a chain of
-discrete vortices with similar spacing and latitude — so the choice of
-envelope does not control the character of the instability. The amplitudes
-do differ: the all-positive Gaussian delivers more net column heating than
-the sign-alternating cosine lobes at equal peak rate, and its peak vorticity
-response is correspondingly larger (roughly a factor of two). Since the
-structure is envelope-independent and the Gaussian is the smoother, simpler
-prescription, it is used for the headline experiments.</p>
-<p><img alt="Fig. B1a" src="_images/heating_dist_gauss.png" /></p>
-<p><em>Fig. B1a: Gaussian envelope.</em></p>
-<p><img alt="Fig. B1b" src="_images/heating_dist.png" /></p>
-<p><em>Fig. B1b: Cosine-lobe envelope (after Hakim and Masanam 2024).</em></p>
-<p><img alt="Fig. B1c" src="_images/fig3_panels_vort.png" /></p>
-<p><em>Fig. B1c: <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> evolution, Gaussian envelope (= Fig. 3).</em></p>
-<p><img alt="Fig. B1d" src="_images/figB1d_panels_vort.png" /></p>
-<p><em>Fig. B1d: <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> evolution, cosine-lobe envelope.</em></p>
+discrete vortices with similar spacing and latitude, and in both cases a
+column-moisture anomaly that amplifies in phase with the vortices — so the
+choice of envelope does not control the character of the instability in
+either field. Nor does it control the amplitude by much: peak
+<span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> is <span class="math notranslate nohighlight">\(47.3\times10^{-5}\ \mathrm{s^{-1}}\)</span> (nominal day 14) for
+the Gaussian against <span class="math notranslate nohighlight">\(39.8\)</span> (day 13) for the cosine lobe, a <span class="math notranslate nohighlight">\(19\%\)</span> difference
+that tracks the <span class="math notranslate nohighlight">\(15\%\)</span> larger footprint, while the peak moisture responses
+are indistinguishable (<span class="math notranslate nohighlight">\(44.5\)</span> against <span class="math notranslate nohighlight">\(45.3\ \mathrm{mm}\)</span>, both at day 15).
+Since the response is envelope-independent in structure and nearly so in
+amplitude, and the Gaussian is the smoother, simpler prescription, it is used
+for the headline experiments. These two runs share an initial condition and
+pipeline with each other but not with the headline experiment, so their
+absolute amplitudes should not be compared with Fig. 3.</p>
+<p><img alt="Fig. B1" src="_images/heating_dist_gauss.png" /></p>
+<p><em>Fig. B1: Gaussian envelope.</em></p>
+<p><img alt="Fig. B2" src="_images/heating_dist.png" /></p>
+<p><em>Fig. B2: Cosine-lobe envelope (after Hakim and Masanam 2024).</em></p>
+<p><img alt="Fig. B3" src="_images/panels_vort_env_gauss.png" /></p>
+<p><em>Fig. B3: <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> evolution, Gaussian envelope. Green dashed contour
+is the half-peak line of the envelope actually applied.</em></p>
+<p><img alt="Fig. B4" src="_images/panels_vort_env_cos.png" /></p>
+<p><em>Fig. B4: <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> evolution, cosine-lobe envelope — same run
+configuration as Fig. B3 except for the envelope.</em></p>
+<p><img alt="Fig. B5" src="_images/panels_tcwv_env_gauss.png" /></p>
+<p><em>Fig. B5: <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> evolution, Gaussian envelope — the moisture
+companion of Fig. B3.</em></p>
+<p><img alt="Fig. B6" src="_images/panels_tcwv_env_cos.png" /></p>
+<p><em>Fig. B6: <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> evolution, cosine-lobe envelope — the moisture
+companion of Fig. B4.</em></p>
 </section>
 <section id="b-2-amplitude">
 <h3>B.2 Amplitude<a class="headerlink" href="#b-2-amplitude" title="Link to this heading">#</a></h3>
@@ -426,7 +473,7 @@ prescription, it is used for the headline experiments.</p>
 configuration (Pangu 24-h operator, JAS background, Gaussian Deep heating,
 sustained) rerun at <span class="math notranslate nohighlight">\(0.5\)</span>, <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(5\)</span>, and <span class="math notranslate nohighlight">\(10\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span>
 alongside the <span class="math notranslate nohighlight">\(2.5\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> headline run — are shown in
-Fig. B2. The two fields diverge along the sweep. The column moistening
+Fig. B7. The two fields diverge along the sweep. The column moistening
 (panel b) increases monotonically with amplitude, peak <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> rising from
 <span class="math notranslate nohighlight">\(34.6\ \mathrm{mm}\)</span> at <span class="math notranslate nohighlight">\(0.5\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> to <span class="math notranslate nohighlight">\(61.2\ \mathrm{mm}\)</span> at <span class="math notranslate nohighlight">\(10\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> — the
 quasi-passive thermodynamic response. The vortex response (panel a) is
@@ -439,8 +486,8 @@ optimum for the organized breakdown: below it the strip is under-forced and
 slow to roll up; well above it the response goes strongly nonlinear from the
 outset, spreads well beyond the forced strip into the midlatitudes, and the
 clean four-vortex chain never consolidates.</p>
-<p><img alt="Fig. B2" src="_images/figB2_amp_sweep.png" /></p>
-<p><em>Fig. B2: Amplitude sweep in the headline configuration (five amplitudes
+<p><img alt="Fig. B7" src="_images/overlay_amp_sweep.png" /></p>
+<p><em>Fig. B7: Amplitude sweep in the headline configuration (five amplitudes
 <span class="math notranslate nohighlight">\(0.5\)</span>–<span class="math notranslate nohighlight">\(10\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span>). (a) Peak <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> versus iteration —
 non-monotonic, maximized at the <span class="math notranslate nohighlight">\(2.5\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> headline value. (b) Peak
 <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> versus iteration — monotonically increasing with amplitude.</em></p>
@@ -448,9 +495,40 @@ non-monotonic, maximized at the <span class="math notranslate nohighlight">\(2.5
 <section id="b-3-seasonal-control">
 <h3>B.3 Seasonal control<a class="headerlink" href="#b-3-seasonal-control" title="Link to this heading">#</a></h3>
 <p>Snapshot panels of the DJF-background control of Section 3.3, identical
-Gaussian Deep <span class="math notranslate nohighlight">\(2.5 \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> forcing.</p>
-<p><img alt="Fig. B3" src="_images/figB3_panels_vort.png" /></p>
-<p><em>Fig. B3: <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> evolution, DJF background.</em></p>
+Gaussian Deep <span class="math notranslate nohighlight">\(2.5 \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> forcing, in both diagnostics.
+The pair makes visible the dissociation that Section 3.3 argues from the
+time series: the vorticity response (Fig. B8) peaks roughly six times weaker
+than on the JAS background (<span class="math notranslate nohighlight">\(14.1\)</span> against <span class="math notranslate nohighlight">\(89.4 \times 10^{-5}\ \mathrm{s^{-1}}\)</span>)
+and stays a broad, largely continuous band — one isolated disturbance forms on
+its western end, but the multi-vortex chain of Fig. B3 never appears — while
+the moisture response (Fig. B9) is barely distinguishable from the JAS run
+(<span class="math notranslate nohighlight">\(\mathrm{TCWV}' = 45.8\)</span> against <span class="math notranslate nohighlight">\(48.4\ \mathrm{mm}\)</span>). The same heating
+therefore moistens either background about equally, but only the summer
+background supplies the low-level shear line that the moisture can organize
+against — the breakdown is a property of the basic state, not of the forcing.</p>
+<p><img alt="Fig. B8" src="_images/panels_vort_djf24.png" /></p>
+<p><em>Fig. B8: <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> evolution, DJF background.</em></p>
+<p><img alt="Fig. B9" src="_images/panels_tcwv_djf24.png" /></p>
+<p><em>Fig. B9: <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> evolution, DJF background — the moisture companion
+of Fig. B8.</em></p>
+<p>Following the disturbance rather than the domain maximum sharpens the same
+point. Its centre was tracked by hand across nominal days 7–16 (the automatic
+band tracker is unreliable here: the winter response is weak enough that the
+band maximum wanders onto unrelated features), and Fig. B10 reads
+<span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> and <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> at that one moving point. The vorticity
+climbs to <span class="math notranslate nohighlight">\(13.5 \times 10^{-5}\ \mathrm{s^{-1}}\)</span> by day 9 and then plateaus
+between <span class="math notranslate nohighlight">\(11\)</span> and <span class="math notranslate nohighlight">\(13\)</span> for the remaining week — it never grows the way the
+summer chain does. The column moisture, in contrast, keeps rising, from
+<span class="math notranslate nohighlight">\(29\)</span> to <span class="math notranslate nohighlight">\(40\ \mathrm{kg\,m^{-2}}\)</span>, and levels off only near the end. The
+single winter vortex is therefore not starved of moisture; the moisture is
+supplied about as freely as in summer (Fig. B9), but with the ITCZ shear line
+displaced south of the heating there is no reservoir of background shear for it
+to organize, so the vorticity saturates at one disturbance instead of
+multiplying into a chain.</p>
+<p><img alt="Fig. B10" src="_images/track_vq_djf24.png" /></p>
+<p><em>Fig. B10: Vortex-following <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> (left) and <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> (right)
+for the DJF run, read at the hand-tracked centre of the single disturbance
+(days 7–16). Only the hand-marked days are drawn.</em></p>
 </section>
 <section id="b-4-vertical-profile-sensitivity">
 <h3>B.4 Vertical-profile sensitivity<a class="headerlink" href="#b-4-vertical-profile-sensitivity" title="Link to this heading">#</a></h3>
@@ -461,10 +539,10 @@ The curves display the two pathways analyzed in Section 3.4: uniform grows
 earliest (surface-sheet pathway) but saturates lowest in vorticity while
 leading in moisture throughout; Deep and Shallow amplify later and higher
 (interior PV-source pathway); Stratiform never grows in either field.</p>
-<p><img alt="Fig. B4" src="_images/figB4_profiles_overlay.png" /></p>
-<p><em>Fig. B4: Vertical-profile sensitivity. (a) Peak <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> versus
+<p><img alt="Fig. B11" src="_images/overlay_profiles.png" /></p>
+<p><em>Fig. B11: Vertical-profile sensitivity. (a) Peak <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> versus
 iteration. (b) Peak <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> versus iteration.</em></p>
-<p>The same four runs viewed at 500 hPa (Fig. B5) complete the functional
+<p>The same four runs viewed at 500 hPa (Fig. B12) complete the functional
 accounting of Section 3.4. The mid-tropospheric height response is not the
 strip but the far-field stationary-wave response to the tropical heat
 source, and its amplitude follows yet a third functional of the profile:
@@ -484,9 +562,9 @@ of the same <span class="math notranslate nohighlight">\(Q(p)\)</span>: <span cl
 <span class="math notranslate nohighlight">\(z'_{500}\)</span> the column integral — which is also why Section 3.4 warns that
 the 500-hPa field, where uniform is strongest, is the wrong place to look
 for the strip-building pathway.</p>
-<p><img alt="Fig. B5" src="_images/profiles4_500z_day20.png" /></p>
-<p><em>Fig. B5: Perturbation 500-hPa geopotential height at nominal day 20 for
-the four vertical profiles (same runs as Fig. B4; contour interval 30 m,
+<p><img alt="Fig. B12" src="_images/profiles4_500z_day20.png" /></p>
+<p><em>Fig. B12: Perturbation 500-hPa geopotential height at nominal day 20 for
+the four vertical profiles (same runs as Fig. B11; contour interval 30 m,
 red positive, blue dashed negative; green dashed ellipse marks the heating
 footprint). Deep, Shallow, and uniform excite closely similar far-field
 wave trains, strongest for uniform; Stratiform, whose net column heating
@@ -502,7 +580,7 @@ by parts to the boundary values of <span class="math notranslate nohighlight">\(
 Two heatings with equal surface amplitude should therefore produce the
 same external-mode (mid-tropospheric height) response <em>regardless of how
 much total heat they deposit in the column</em>. The pair of experiments in
-Fig. B6 tests exactly this: external-mode heating (EX, all levels
+Fig. B13 tests exactly this: external-mode heating (EX, all levels
 1000–50 hPa) versus boundary-layer heating (BL, 1000–700 hPa only) at
 equal amplitude — the EX column receives several times the total heating
 of BL — in a Hakim–Masanam-style configuration (steady heating in an
@@ -519,13 +597,226 @@ column projection validated here is, however, <em>not</em> the functional that
 controls the low-level strip (Section 3.4 shows the interior gradient
 dominates there), which is why this check lives in the appendix rather
 than the main text.</p>
-<p><img alt="Fig. B6" src="_images/day12.png" /></p>
-<p><em>Fig. B6: Perturbation 500-hPa geopotential height at nominal day 12,
-external-mode heating (EX, top) versus boundary-layer heating (BL,
-bottom), at <span class="math notranslate nohighlight">\(0.1\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> (left) and
-<span class="math notranslate nohighlight">\(0.5\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> (right); red dashed ellipse marks the
-heating footprint. Each EX panel is nearly identical to the BL panel below
+<p><img alt="Fig. B13" src="_images/day12.png" /></p>
+<p><em>Fig. B13: Perturbation 500-hPa geopotential height at nominal day 12,
+external-mode heating (EX, 1000–50 hPa; top) versus boundary-layer heating
+(BL, 1000–700 hPa; bottom), at <span class="math notranslate nohighlight">\(0.1\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> (left) and
+<span class="math notranslate nohighlight">\(0.5\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> (right); the heated layer of each row is
+named on its left flank and the red dashed ellipse marks the heating
+footprint. Each EX panel is nearly identical to the BL panel below
 it, as the external-mode projection argument predicts.</em></p>
+</section>
+<section id="b-6-how-thin-may-the-heated-layer-be">
+<h3>B.6 How thin may the heated layer be?<a class="headerlink" href="#b-6-how-thin-may-the-heated-layer-be" title="Link to this heading">#</a></h3>
+<p>Fig. B13 establishes the equivalence at one particular boundary-layer depth
+(1000–700 hPa). Because the projection argument appeals only to the boundary
+value <span class="math notranslate nohighlight">\(Q_B\)</span> and not to the thickness of the heated layer, it predicts that
+the equivalence should survive as the layer is thinned — in the limit, a
+heating confined to the 1000-hPa level alone should still reproduce the
+full-column response. Fig. B14 tests that limit directly: the same
+configuration is rerun with the heated layer stepped through
+1000, 1000–925, 1000–850, 1000–700, 1000–500 and 1000–50 hPa at both
+amplitudes, so the two rows of Fig. B13 appear as the fifth and seventh rows
+of the ladder and the contour interval (10 m) is shared with it. A seventh
+rung goes past the thin-layer limit altogether: heating applied to Pangu’s
+2-metre temperature field alone, a surface diagnostic that carries no column
+heat at all.</p>
+<p>The prediction holds, and holds further than one might expect. Measuring the
+response by the largest <span class="math notranslate nohighlight">\(|z'_{500}|\)</span> over the North Pacific wave train
+(<span class="math notranslate nohighlight">\(20-60\)</span>°N, <span class="math notranslate nohighlight">\(150-230\)</span>°E) and its area-weighted spatial correlation with the
+full-column (EX) response over the plotted domain, every rung from
+<span class="math notranslate nohighlight">\(1000-925\)</span> hPa upward reproduces EX to within <span class="math notranslate nohighlight">\(6\%\)</span> in amplitude and <span class="math notranslate nohighlight">\(0.97\)</span>
+in pattern correlation, at both amplitudes:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>heated layer</p></th>
+<th class="head"><p>column heat</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\max \lvert z'_{500} \rvert\)</span> (m), <span class="math notranslate nohighlight">\(0.1\)</span> / <span class="math notranslate nohighlight">\(0.5\)</span> K day<span class="math notranslate nohighlight">\(^{-1}\)</span></p></th>
+<th class="head"><p>corr. with EX</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2 m (surface)</p></td>
+<td><p>—</p></td>
+<td><p>8.0 / 56.3</p></td>
+<td><p>0.97 / 0.96</p></td>
+</tr>
+<tr class="row-odd"><td><p>1000 hPa</p></td>
+<td><p>7%</p></td>
+<td><p>11.5 / 95.5</p></td>
+<td><p>0.90 / 0.93</p></td>
+</tr>
+<tr class="row-even"><td><p>1000–925 hPa</p></td>
+<td><p>15%</p></td>
+<td><p>23.2 / 118.6</p></td>
+<td><p>0.99 / 0.99</p></td>
+</tr>
+<tr class="row-odd"><td><p>1000–850 hPa</p></td>
+<td><p>26%</p></td>
+<td><p>24.7 / 120.2</p></td>
+<td><p>0.99 / 0.99</p></td>
+</tr>
+<tr class="row-even"><td><p>1000–700 hPa (BL)</p></td>
+<td><p>38%</p></td>
+<td><p>26.3 / 125.1</p></td>
+<td><p>0.99 / 0.97</p></td>
+</tr>
+<tr class="row-odd"><td><p>1000–500 hPa</p></td>
+<td><p>58%</p></td>
+<td><p>23.5 / 122.9</p></td>
+<td><p>1.00 / 1.00</p></td>
+</tr>
+<tr class="row-even"><td><p>1000–50 hPa (EX)</p></td>
+<td><p>100%</p></td>
+<td><p>23.7 / 122.7</p></td>
+<td><p>1.00 / 1.00</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>(Column heat is the mass-weighted fraction of the full-column heating that
+the layer receives; the 2-m field is a surface variable and receives none of
+it.) Heating only the two lowest model levels thus delivers <span class="math notranslate nohighlight">\(15\%\)</span> of the
+column heat and <span class="math notranslate nohighlight">\(97-98\%\)</span> of the full-column mid-tropospheric response — the
+projection argument in its sharpest form: what the external mode reads is the
+boundary value, essentially independent of how much heat sits above it.</p>
+<p>The surface rung sharpens it further still. Warming the 2-metre temperature
+field alone — putting no heat into any model level — reproduces the
+full-column <em>pattern</em> at correlation <span class="math notranslate nohighlight">\(0.96-0.97\)</span>, with an amplitude
+<span class="math notranslate nohighlight">\(\approx 45\%\)</span> of EX. The North Pacific ridge and its Asian trough appear in
+the same places, at the same scale, from a forcing applied entirely at the
+lower boundary. That is what the projection argument asserts in the limit,
+and Pangu obeys it: the operator’s mid-tropospheric height response to
+low-level heating is fixed by the boundary value, and the interior heat merely
+scales it.</p>
+<p>The one rung that departs is, curiously, neither the deepest nor the
+shallowest but the one in between: heating confined to the 1000-hPa model
+level alone. Its amplitude falls to <span class="math notranslate nohighlight">\(11.5\ \mathrm{m}\)</span> at
+<span class="math notranslate nohighlight">\(0.1\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> — about half the full-column value —
+and the pattern correlation drops to <span class="math notranslate nohighlight">\(0.90\)</span>; at
+<span class="math notranslate nohighlight">\(0.5\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> it recovers to <span class="math notranslate nohighlight">\(78\%\)</span> of the EX
+amplitude at correlation <span class="math notranslate nohighlight">\(0.93\)</span>. Both its neighbours in the ladder do better.
+This is a discretization limit rather than a failure of the argument: a single
+interior level has no resolved vertical extent, so the boundary value the
+continuous theory appeals to is not properly established, and the compensating
+gradient immediately above it partly cancels the source. The 2-m field escapes
+the problem because it <em>is</em> the boundary rather than a thin slab adjacent to
+it. The practical reading is that the boundary pathway needs either the
+boundary itself or a resolved layer above it — two levels suffice — but never
+a deep one.</p>
+<p><img alt="Fig. B14" src="_images/bldepth_500z_day12.png" /></p>
+<p><em>Fig. B14: Heated-layer depth ladder, 24-h Pangu operator. Perturbation
+500-hPa geopotential height at nominal day 12 as the heated layer is thinned
+from the full column (1000–50 hPa, bottom row, = EX of Fig. B13) through the
+1000-hPa level alone to the 2-metre temperature field (top row), at <span class="math notranslate nohighlight">\(0.1\)</span>
+(left) and <span class="math notranslate nohighlight">\(0.5\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> (right). Contour interval
+10 m, as in Fig. B13; red dashed ellipse marks the heating footprint. The
+label in each panel is <span class="math notranslate nohighlight">\(\max\lvert z'_{500}\rvert\)</span> over the North Pacific box,
+so panels whose response falls below one contour are still quantified.</em></p>
+<p>The ladder above is the 24-h Pangu operator. Two controls ask whether the
+equivalence is a property of that operator or of the learned dynamics more
+broadly: the same seven-rung ladder run with the 6-h Pangu operator
+(Fig. B15) and with the 6-h FourCastNet v2 operator (Fig. B16), at both
+amplitudes on the identical background and footprint, under the same
+recurrence and the same 10 m contour interval so that all three read alike.
+(FourCastNet is evaluated on the paperDJF FourCastNet background, the 00-UTC
+1979–2019 DJF mean built to match the Hakim–Masanam basic state; Appendix A.
+Its 500-hPa background field spans the same 5030–5889 m as the Pangu basic
+state.)</p>
+<p>The change of operator time step leaves the equivalence intact: on the 6-h
+Pangu operator (Fig. B15) the correlation of the full-column response with the
+boundary-layer response is again <span class="math notranslate nohighlight">\(0.97\)</span> at day 12, and every rung from
+1000–925 hPa upward correlates with both the EX and the BL response at
+<span class="math notranslate nohighlight">\(\geq 0.95\)</span> — the same result as the 24-h ladder. Two rungs depart, and both
+are the thin-layer limit rather than a failure of the argument: the
+1000-hPa-only rung is inflated (<span class="math notranslate nohighlight">\(\max|z'_{500}| \approx 200\ \mathrm{m}\)</span> at
+<span class="math notranslate nohighlight">\(0.5\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> against <span class="math notranslate nohighlight">\(\sim 115\)</span>–<span class="math notranslate nohighlight">\(140\ \mathrm{m}\)</span>
+for the resolved layers) and noisier, and the 2-m surface rung falls to
+correlation <span class="math notranslate nohighlight">\(0.91\)</span>, against <span class="math notranslate nohighlight">\(0.96\)</span> at 24-h — the single-level discretization
+limit compounded by the land-anchored high-frequency clutter of the 6-h
+operator (Section 3.6). One caveat applies to the 6-h amplitudes throughout:
+by day 12 the 6-h chain has amplified into a nonlinear regime in which
+<span class="math notranslate nohighlight">\(\max|z'_{500}|\)</span> barely responds to the forcing amplitude at all
+(<span class="math notranslate nohighlight">\(136\ \mathrm{m}\)</span> at <span class="math notranslate nohighlight">\(0.1\)</span> against <span class="math notranslate nohighlight">\(116\ \mathrm{m}\)</span> at
+<span class="math notranslate nohighlight">\(0.5\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> for EX), so for this operator the
+pattern correlations, not the amplitudes, carry the result.</p>
+<p>FourCastNet v2 does not share it (Fig. B16). Among heatings confined to the
+boundary layer its responses remain mutually consistent — the 1000–925,
+1000–850 and 1000–500 rungs all correlate with the 1000–700 (BL) response at
+<span class="math notranslate nohighlight">\(0.93\)</span>–<span class="math notranslate nohighlight">\(0.98\)</span>, at both amplitudes — but the full-column response (EX) is a
+materially different field: at <span class="math notranslate nohighlight">\(0.5\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> it
+correlates with BL at only <span class="math notranslate nohighlight">\(0.60\)</span>, and each boundary-confined rung correlates
+with EX at just <span class="math notranslate nohighlight">\(0.36\)</span>–<span class="math notranslate nohighlight">\(0.60\)</span>, against <span class="math notranslate nohighlight">\(\geq 0.97\)</span> for Pangu at either time
+step. Adding the interior and upper-tropospheric heating therefore <em>changes</em>
+FourCastNet’s mid-tropospheric response rather than leaving it fixed at the
+boundary value, as the external-mode projection argument requires and as Pangu
+obeys. The second amplitude locates the failure. At
+<span class="math notranslate nohighlight">\(0.1\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> the EX–BL correlation is <span class="math notranslate nohighlight">\(0.83\)</span> and
+the boundary rungs correlate with EX at <span class="math notranslate nohighlight">\(0.72\)</span>–<span class="math notranslate nohighlight">\(0.83\)</span>; the divergence
+therefore <em>grows with the response</em>, from <span class="math notranslate nohighlight">\(0.83\)</span> to <span class="math notranslate nohighlight">\(0.60\)</span> as the amplitude is
+raised fivefold, while the boundary-confined family stays mutually consistent
+at both. This is consistent with the day-by-day picture: the EX and BL
+responses begin well aligned (correlation <span class="math notranslate nohighlight">\(0.67\)</span> at nominal day 1) and pull
+apart only as they amplify, reaching <span class="math notranslate nohighlight">\(\approx 0.5\)</span> by day 9 — an evolved
+dynamical difference, not a manifold shock. Nor is it grid-scale noise:
+five-point smoothing changes the correlations by less than <span class="math notranslate nohighlight">\(0.01\)</span>, and the
+faint speckling visible in Fig. B16 is intrinsic to the FourCastNet output.
+The peak amplitudes are also several times smaller than Pangu’s at equal 6-h
+forcing (<span class="math notranslate nohighlight">\(\max|z'_{500}| \approx 25\ \mathrm{m}\)</span> for EX against
+<span class="math notranslate nohighlight">\(116\ \mathrm{m}\)</span> for the 6-h Pangu EX), consistent with the weaker
+heating-and-moisture pathway documented for FourCastNet in Section 3.5. In the
+language of Section 3.4, Pangu carries the diabatic-PV / external-mode
+structure closely enough that the surface boundary value alone fixes the
+far-field height response; FourCastNet does not enforce that modal separation,
+so its column response is not reducible to its boundary value. This is the
+sharpest single instance in this study of the two learned operators encoding
+different dynamics.</p>
+<p><img alt="Fig. B15" src="_images/bldepth_6h_500z_day12.png" /></p>
+<p><em>Fig. B15: As Fig. B14 but for the 6-h Pangu operator. The resolved-layer
+rungs (1000–925 hPa and deeper) reproduce one another and the full column,
+correlation <span class="math notranslate nohighlight">\(\geq 0.95\)</span>; the projection equivalence survives the change of
+operator time step. The 1000-hPa-only and 2-m rungs (top two) are the
+inflated, noisy thin-layer limit discussed in the text. Amplitudes at this
+time step are saturated by day 12 and should not be compared across the two
+columns.</em></p>
+<p><img alt="Fig. B16" src="_images/bldepth_fcnv2_500z_day12.png" /></p>
+<p><em>Fig. B16: As Fig. B15 but for the 6-h FourCastNet v2 operator, on the
+paperDJF FourCastNet background. In the
+<span class="math notranslate nohighlight">\(0.5\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> column the boundary-confined rungs
+(2 m through 1000–500 hPa) resemble one another, but the full-column response
+(bottom, EX) differs from them — the external-mode equivalence that Pangu
+obeys does not hold for this operator (correlation of EX with BL only <span class="math notranslate nohighlight">\(0.60\)</span>,
+against <span class="math notranslate nohighlight">\(0.97\)</span> for Pangu). At <span class="math notranslate nohighlight">\(0.1\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> the
+entire response is weaker than one 10-m contour (panel labels give
+<span class="math notranslate nohighlight">\(\max\lvert z'_{500}\rvert \approx 5\ \mathrm{m}\)</span>, against <span class="math notranslate nohighlight">\(24\ \mathrm{m}\)</span>
+for Pangu at the same forcing), so that column is nearly blank: the amplitude
+contrast between the two operators is itself part of the result. Faint
+grid-scale speckling is intrinsic to the FourCastNet output and does not
+affect the correlations.</em></p>
+</section>
+<section id="b-7-the-moisture-seeded-run-vortex-by-vortex">
+<h3>B.7 The moisture-seeded run, vortex by vortex<a class="headerlink" href="#b-7-the-moisture-seeded-run-vortex-by-vortex" title="Link to this heading">#</a></h3>
+<p>Step 3 of the mechanism-denial suite (Section 3.5) releases the day-7 moisture
+anomaly with the forcing switched off and no perturbation winds, and it is the
+one denial experiment that still produces vortices. Fig. B17 follows its four
+hand-tracked centres in <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> and <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span>. All four vortices
+grow from the moisture seed alone: the westernmost (vortex 1) is the strongest,
+reaching <span class="math notranslate nohighlight">\(71 \times 10^{-5}\ \mathrm{s^{-1}}\)</span> at day 11, with vortices 2 and 3
+close behind (<span class="math notranslate nohighlight">\(62\)</span> and <span class="math notranslate nohighlight">\(60\)</span>) and vortex 4 the weakest at <span class="math notranslate nohighlight">\(\approx 30\)</span>. This is
+the same four-vortex chain, at essentially the same longitudes, that the
+continuously forced headline run produces (Section 3.5) — recovered here with
+no forcing at all.</p>
+<p>The moisture panel tells the rest of the story. Each vortex’s
+<span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> tracks its vorticity up, peaking near <span class="math notranslate nohighlight">\(40\)</span>–<span class="math notranslate nohighlight">\(46\
+\mathrm{kg\,m^{-2}}\)</span>, and then — because the seed is not replenished — both
+fields decay together after day 12. That shared decay is precisely why Step 3
+dies out while the continuously forced headline run (Fig. 3) does not: the
+moisture that sustains the vortices is a finite reservoir here, and once it is
+converted the coupling has nothing left to feed on.</p>
+<p><img alt="Fig. B17" src="_images/track_vq_step3.png" /></p>
+<p><em>Fig. B17: Vortex-following <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> (left) and <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> (right)
+for Step 3, read at the four hand-tracked vortex centres (days 6–16). Only the
+hand-marked days are drawn.</em></p>
 </section>
 </section>
 <section id="appendix-c-the-augustseptember-2023-event">
@@ -539,14 +830,76 @@ east (Fig. C1). The event is meridionally less aligned than the November
 </section>
 <section id="appendix-d-24-h-versus-6-h-operator-panels">
 <h2>Appendix D: 24-h versus 6-h operator panels<a class="headerlink" href="#appendix-d-24-h-versus-6-h-operator-panels" title="Link to this heading">#</a></h2>
-<p>Full snapshot panels for the 6-h experiment of Section 3.6, for comparison
-with the 24-h headline panels (Fig. 3).</p>
-<p><img alt="Fig. D1" src="_images/figD1_panels_vort.png" /></p>
-<p><em>Fig. D1: <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> evolution with the 6-h operator (sustained forcing,
+<p>Full snapshot panels for the 6-h experiment of Section 3.6, in both
+diagnostics, for comparison with the 24-h headline panels (Figs. 3 and 4a).
+Figs. D1–D2 and D3–D4 are the same Pangu experiment run with the two
+operator time steps; the forcing rate is identical and only its per-step
+increment differs (+0.625 K per 6-h step against +2.5 K per 24-h step).</p>
+<p><img alt="Fig. D1" src="_images/panels_vort_pangu6.png" /></p>
+<p><em>Fig. D1: <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> evolution, Pangu 6-h operator (sustained forcing,
 scaled to +0.625 K per step — the controlled counterpart of the 24-h run).
 Note the land-anchored high-frequency clutter discussed in Section 3.6.</em></p>
-<p><img alt="Fig. D2" src="_images/fig3_panels_vort.png" /></p>
-<p><em>Fig. D2: Companion 24-h run from the same pipeline configuration.</em></p>
+<p><img alt="Fig. D2" src="_images/panels_tcwv_pangu6.png" /></p>
+<p><em>Fig. D2: <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> evolution, Pangu 6-h operator — the moisture
+companion of Fig. D1.</em></p>
+<p><img alt="Fig. D3" src="_images/fig3_panels_vort.png" /></p>
+<p><em>Fig. D3: <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> evolution, companion Pangu 24-h run from the same
+pipeline configuration (= Fig. 3).</em></p>
+<p><img alt="Fig. D4" src="_images/fig4a_panels_tcwv.png" /></p>
+<p><em>Fig. D4: <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> evolution, companion Pangu 24-h run (= Fig. 4a) —
+the moisture companion of Fig. D3.</em></p>
+<section id="fcnv2-at-the-same-6-h-step">
+<h3>FCNv2 at the same 6-h step<a class="headerlink" href="#fcnv2-at-the-same-6-h-step" title="Link to this heading">#</a></h3>
+<p>Section 2.5 runs the suite on both operators, and the 6-h step is the one
+FCNv2 takes natively, so the model contrast is cleanest here. Figs. D5–D6
+repeat the experiment of Figs. D1–D2 on FCNv2 with a configuration identical
+in every field except the model (<code class="docutils literal notranslate"><span class="pre">outputs/JAS/fcnv2_Deep_2.5Kday_gauss_sustained</span></code>
+against <code class="docutils literal notranslate"><span class="pre">outputs/JAS/pangu6_Deep_2.5Kday_gauss</span></code>).</p>
+<p><img alt="Fig. D5" src="_images/panels_vort_fcnv6.png" /></p>
+<p><em>Fig. D5: <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> evolution, FCNv2 6-h operator, JAS background,
+sustained Gaussian Deep <span class="math notranslate nohighlight">\(2.5\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> — the
+model counterpart of Fig. D1.</em></p>
+<p><img alt="Fig. D6" src="_images/panels_tcwv_fcnv6.png" /></p>
+<p><em>Fig. D6: <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> evolution, FCNv2 6-h operator — the moisture
+companion of Fig. D5 and the model counterpart of Fig. D2.</em></p>
+<p>Structurally the contrast is plain. FCNv2 produces a weak, diffuse band
+along the forced strip that never rolls up into the discrete vortex chain,
+and its strongest low-level vorticity sits well east of the strip, off
+Central America. Its moisture response differs in kind, not merely in
+magnitude: where Pangu builds a coherent moist band that co-amplifies with
+the vortices (Fig. D2), FCNv2 <em>dries</em> much of the heated strip by nominal
+day 9 and displaces what positive <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> it does produce to the
+equatorward and eastern flanks (Fig. D6). The wind–moisture co-amplification
+that Section 3.5 identifies as necessary for the breakdown is, in this
+configuration, absent from FCNv2: with no organizing vortices, a
+peak-amplitude comparison of the two operators’ vorticity time series would
+not be meaningful, and the contrast is made structurally, through the
+snapshot panels D1/D5 and D2/D6, rather than through a summary statistic.</p>
+</section>
+<section id="vortex-following-diagnostics-for-the-6-h-run">
+<h3>Vortex-following diagnostics for the 6-h run<a class="headerlink" href="#vortex-following-diagnostics-for-the-6-h-run" title="Link to this heading">#</a></h3>
+<p>The clutter that makes the 6-h panels hard to read (Fig. D1) also defeats the
+automatic band tracker, so the four vortices of Section 3.6 were tracked by
+hand and Fig. D7 reads <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> and <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> at their centres.
+Two features of the 6-h breakdown that the snapshot panels obscure become
+plain. First, the eastern pair (vortices 3 and 4) and the western pair
+(1 and 2) are offset in time: the eastern pair is already organized by day
+7–8, the western pair only from day 10. Second, the two pairs end differently.
+Vortex 3 stalls after day 10 at <span class="math notranslate nohighlight">\(\approx 15 \times 10^{-5}\ \mathrm{s^{-1}}\)</span>,
+while vortex 4 runs away to <span class="math notranslate nohighlight">\(101 \times 10^{-5}\ \mathrm{s^{-1}}\)</span> at day 12 —
+the single largest vorticity anywhere in this study — and the western vortices
+1 and 2 climb steadily to <span class="math notranslate nohighlight">\(\approx 40\)</span> and <span class="math notranslate nohighlight">\(30\)</span> over days 13–16. The moisture
+panel rises in step, the surviving western pair reaching <span class="math notranslate nohighlight">\(\mathrm{TCWV}'
+\approx 74\ \mathrm{kg\,m^{-2}}\)</span> by day 16 against <span class="math notranslate nohighlight">\(46\ \mathrm{kg\,m^{-2}}\)</span> at
+the 24-h vortex centres (Fig. 4b), and peak <span class="math notranslate nohighlight">\(\zeta'\)</span> likewise <span class="math notranslate nohighlight">\(101\)</span> against
+<span class="math notranslate nohighlight">\(89\)</span>. The amplitude inflation of Section 3.6 is thus not a diffuse background
+excess but is carried by the vortices themselves — both their circulation and
+the column moisture they gather are stronger than in the 24-h chain.</p>
+<p><img alt="Fig. D7" src="_images/track_vq_pangu6.png" /></p>
+<p><em>Fig. D7: Vortex-following <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> (left) and <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> (right)
+for the Pangu 6-h run, read at the hand-tracked centres of the four vortices
+of Section 3.6 (days 7–16). Only the hand-marked days are drawn.</em></p>
+</section>
 </section>
 </section>
 
@@ -614,10 +967,16 @@ Note the land-anchored high-frequency clutter discussed in Section 3.6.</em></p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-seasonal-control">B.3 Seasonal control</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-vertical-profile-sensitivity">B.4 Vertical-profile sensitivity</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-boundary-pathway-check-external-mode-versus-boundary-layer-heating">B.5 Boundary-pathway check: external-mode versus boundary-layer heating</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-how-thin-may-the-heated-layer-be">B.6 How thin may the heated layer be?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-the-moisture-seeded-run-vortex-by-vortex">B.7 The moisture-seeded run, vortex by vortex</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-c-the-augustseptember-2023-event">Appendix C: The August–September 2023 event</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-d-24-h-versus-6-h-operator-panels">Appendix D: 24-h versus 6-h operator panels</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-d-24-h-versus-6-h-operator-panels">Appendix D: 24-h versus 6-h operator panels</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fcnv2-at-the-same-6-h-step">FCNv2 at the same 6-h step</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vortex-following-diagnostics-for-the-6-h-run">Vortex-following diagnostics for the 6-h run</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

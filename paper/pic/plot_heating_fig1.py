@@ -145,14 +145,17 @@ imi = axi.pcolormesh(LON, LAT, tcwv_ic, cmap=CMAP_T, norm=NORM_T, shading="auto"
 stq = 22
 q = axi.quiver(LON[::stq], LAT[::stq], u850[::stq, ::stq], v850[::stq, ::stq],
                transform=DATA, scale=400, width=0.0015, color="k")
-axi.quiverkey(q, 0.9, 1.03, 10, "10 m/s", labelpos="E")
+# wind key BELOW the map: at (0.9, 1.03) it overprinted the right end of the title
+axi.quiverkey(q, 0.88, -0.11, 10, "10 m/s", labelpos="E",
+              fontproperties={"weight": "bold", "size": 11})
 add_map(axi)
 axi.set_title("JAS climatology mean state (TCWV + 850 hPa wind) — main pipeline IC")
 cb2 = fig2.colorbar(imi, ax=axi, shrink=0.7, ticks=tlev, extend="max")
 cb2.set_label("TCWV (kg m$^{-2}$)", fontweight="normal", fontsize=10)
 for t in cb2.ax.get_yticklabels():
-    t.set_fontweight("normal"); t.set_fontsize(9)
+    t.set_fontweight("bold"); t.set_fontsize(9)
 fig2.tight_layout()
+fig2.subplots_adjust(bottom=0.16)     # room for the wind key under the axes
 fig2.savefig(os.path.join(ROOT, "outputs/JAS/ic_JAS_check.png"), dpi=130)
 print("saved outputs/JAS/ic_JAS_check.png")
 

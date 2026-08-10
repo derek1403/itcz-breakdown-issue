@@ -33,7 +33,7 @@ from itcz.models.layout import get_layout
 from itcz.experiment.forcing import sigmas
 
 # ----------------------------- knobs -----------------------------
-RUN = os.path.join(ROOT, "outputs/JAS/step1_pangu_JAS_Deep_2.5Kday")
+RUN = os.path.join(ROOT, "outputs/JAS/pangu24_Deep_2.5Kday_gauss/step1")
 DAYS = [1, 4, 6, 9, 12, 15]
 NCOL = 3
 SIGMA_MULT = 1.0        # heating-envelope dashed ellipse drawn at this many sigma

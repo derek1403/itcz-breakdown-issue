@@ -5,6 +5,7 @@
     $PY paper/pic/make_figs.py fig7        # Steps 1-4 overlay timeseries
     $PY paper/pic/make_figs.py fig8        # 6h vs 24h same-day side-by-side maps
     $PY paper/pic/make_figs.py fig9        # model-vs-obs montage (money figure)
+    $PY paper/pic/make_figs.py fig6h_models # Appendix D: Pangu vs FCNv2 at 6 h
     $PY paper/pic/make_figs.py schematic   # method schematic
 
 Outputs land in paper/pic/. Each figure reads pert_NNN.npz through the
@@ -129,8 +130,12 @@ def fig7():
             os.path.join(ROOT, "outputs/JAS/pangu24_Deep_2.5Kday_gauss/step2"),
             os.path.join(ROOT, "outputs/JAS/pangu24_Deep_2.5Kday_gauss/step3"),
             os.path.join(ROOT, "outputs/JAS/pangu24_Deep_2.5Kday_gauss/step4")]
-    labels = ["standard", "moisture-locked",
-              "moisture-only init", "wind-locked"]
+    # legend states the constraint each step imposes, in the paper's own perturbation
+    # prime notation (methodology Table in 2.5), not the colloquial "locked" shorthand
+    labels = ["Step 1: unconstrained",
+              r"Step 2: $q' \equiv 0$",
+              r"Step 3: $q'_0$ seed, $f = 0$",
+              r"Step 4: $u' = v' \equiv 0$"]
     out = os.path.join(OUT, "fig7_steps_overlay.png")
 
     with plt.rc_context(_BOLD_RC):
@@ -166,7 +171,7 @@ def figprofiles():
     for ht in ["Deep", "Shallow", "uniform", "Stratiform"]:
         runs.append(os.path.join(ROOT, f"outputs/JAS/pangu24_{ht}_2.5Kday_gauss/step1"))
         labels.append(ht)
-    out = os.path.join(OUT, "figB4_profiles_overlay.png")
+    out = os.path.join(OUT, "overlay_profiles.png")
     with plt.rc_context(_BOLD_RC):
         fig, (axv, axt) = plt.subplots(1, 2, figsize=(11, 4.4))
         for rd, lab in zip(runs, labels):
@@ -197,7 +202,7 @@ def figprofiles():
 def figamps():
     """Appendix B.2: amplitude sweep in the headline configuration."""
     amps = ["0.5", "1", "2.5", "5", "10"]
-    out = os.path.join(OUT, "figB2_amp_sweep.png")
+    out = os.path.join(OUT, "overlay_amp_sweep.png")
     with plt.rc_context(_BOLD_RC):
         fig, (axv, axt) = plt.subplots(1, 2, figsize=(11, 4.4))
         for a in amps:
@@ -220,6 +225,54 @@ def figamps():
                 lbl.set_fontweight("bold")
         axv.legend(fontsize=11, framealpha=0.9)
         fig.suptitle("Amplitude sweep (Pangu, JAS, 24-h, Gaussian Deep, sustained)",
+                     fontsize=14, fontweight="bold")
+        fig.tight_layout(rect=[0, 0, 1, 0.94])
+        fig.savefig(out, dpi=150); plt.close(fig)
+    print(f"[fig] {out}")
+
+
+def fig6h_models():
+    """Appendix D (Fig. D7): Pangu vs FCNv2 at the 6-h step, three matched configs.
+
+    Each pair below is byte-identical in configuration except `model`, so the gap
+    between the solid (Pangu) and dashed (FCNv2) curve of a given colour is a pure
+    model contrast. Only the first pair matches the sustained 2.5 K/day setting of
+    Figs. D1-D2; the other two are the auxiliary 6-h runs already on disk.
+    """
+    pairs = [                                     # (label, colour, pangu spec, fcnv2 spec)
+        (r"2.5 K day$^{-1}$, sustained", "C0",
+         "pangu6_Deep_2.5Kday_gauss", "fcnv2_Deep_2.5Kday_gauss_sustained"),
+        (r"2.5 K day$^{-1}$, 7-d pulse", "C1",
+         "pangu6_Deep_2.5Kday_gauss_pulse7d", "fcnv2_Deep_2.5Kday_gauss"),
+        (r"5 K day$^{-1}$, sustained", "C2",
+         "pangu6_Deep_5Kday_gauss", "fcnv2_Deep_5Kday_gauss"),
+    ]
+    out = os.path.join(OUT, "overlay_6h_models.png")
+    with plt.rc_context(_BOLD_RC):
+        fig, (axv, axt) = plt.subplots(1, 2, figsize=(11, 4.4))
+        for lab, color, pspec, fspec in pairs:
+            for model, spec, ls in (("Pangu", pspec, "-"), ("FCNv2", fspec, "--")):
+                rd = os.path.join(ROOT, "outputs/JAS", spec, "step1")
+                if not os.path.isdir(rd):
+                    print(f"[skip] {rd} missing"); continue
+                d, vm, tm = run_series(rd)
+                axv.plot(d, vm * 1e5, ls, lw=2.0, color=color, label=f"{model}  {lab}")
+                axt.plot(d, tm, ls, lw=2.0, color=color, label=f"{model}  {lab}")
+                print(f"  {model:5s} {spec:36s} peak zeta'={vm.max()*1e5:6.1f} "
+                      f"@d{d[vm.argmax()]:.2f}  peak TCWV'={tm.max():5.1f} @d{d[tm.argmax()]:.2f}")
+        axv.set(title=r"Peak $\zeta'_{850}$",
+                xlabel="iteration n (nominal day)",
+                ylabel=r"peak $\zeta'_{850}$ ($10^{-5}$ s$^{-1}$)")
+        axt.set(title=r"Peak TCWV$'$",
+                xlabel="iteration n (nominal day)",
+                ylabel=r"peak TCWV$'$ (kg m$^{-2}$)")
+        for ax in (axv, axt):
+            ax.grid(alpha=0.3)
+            ax.set_xlim(0, 16)
+            for lbl in ax.get_xticklabels() + ax.get_yticklabels():
+                lbl.set_fontweight("bold")
+        axv.legend(fontsize=8.5, framealpha=0.9)   # legend on the left panel only
+        fig.suptitle("6-h operator: Pangu (solid) versus FCNv2 (dashed), JAS background",
                      fontsize=14, fontweight="bold")
         fig.tight_layout(rect=[0, 0, 1, 0.94])
         fig.savefig(out, dpi=150); plt.close(fig)
@@ -360,9 +413,9 @@ def schematic():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("which", choices=["fig5", "fig7", "fig8", "fig9", "figprofiles", "figamps", "schematic", "all"])
+    ap.add_argument("which", choices=["fig5", "fig7", "fig8", "fig9", "figprofiles", "figamps", "fig6h_models", "schematic", "all"])
     args = ap.parse_args()
-    todo = ["fig5", "fig7", "fig8", "fig9", "figprofiles", "figamps", "schematic"] if args.which == "all" else [args.which]
+    todo = ["fig5", "fig7", "fig8", "fig9", "figprofiles", "figamps", "fig6h_models", "schematic"] if args.which == "all" else [args.which]
     for name in todo:
         try:
             globals()[name]()

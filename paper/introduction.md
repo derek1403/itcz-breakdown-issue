@@ -79,8 +79,9 @@ basic state (Section 2.3). Second, using this framework we show that
 Pangu-Weather reproduces the full ITCZ-breakdown sequence — diabatic PV-band
 formation displaced poleward of the heating, roll-up into approximately four
 discrete vortices, and co-amplifying column moisture — and we isolate the
-responsible couplings with mechanism-denial (moisture- and wind-locking)
-experiments. Third, we address
+responsible couplings with mechanism-denial experiments that hold the
+perturbation moisture or the perturbation winds at zero ($q' \equiv 0$;
+$u' = v' \equiv 0$). Third, we address
 head-on the question of when the spatial convergence sequence of a
 mode-extraction algorithm may legitimately be compared with an observed
 temporal evolution, and we document the artifacts — including an

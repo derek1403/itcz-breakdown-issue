@@ -441,8 +441,14 @@ instability (Fig. 5a). On the summer background the peak vorticity undergoes
 explosive growth after nominal day 8, reaching
 <span class="math notranslate nohighlight">\(89 \times 10^{-5}\ \mathrm{s^{-1}}\)</span>; on the winter background — whose ITCZ
 lies south of the heated band — it saturates near
-<span class="math notranslate nohighlight">\(14 \times 10^{-5}\ \mathrm{s^{-1}}\)</span> by day 9 and never organizes, a factor
-of <span class="math notranslate nohighlight">\(\sim\)</span>6 weaker. The moisture response, by contrast, is nearly identical
+<span class="math notranslate nohighlight">\(14 \times 10^{-5}\ \mathrm{s^{-1}}\)</span> by day 9, a factor of <span class="math notranslate nohighlight">\(\sim\)</span>6 weaker.
+The winter run does not simply fail to respond: hand tracking shows it
+organizes a <em>single</em>, quasi-stationary vortex near <span class="math notranslate nohighlight">\(150^\circ\mathrm{E}\)</span>,
+<span class="math notranslate nohighlight">\(17^\circ\mathrm{N}\)</span> from day 7 onward, which then plateaus at
+<span class="math notranslate nohighlight">\(11\)</span>–<span class="math notranslate nohighlight">\(13 \times 10^{-5}\ \mathrm{s^{-1}}\)</span> for the rest of the integration. What
+the winter background denies is not the initial roll-up but its
+<em>multiplication</em> into a chain — the strip never breaks into the four vortices
+of the summer run. The moisture response, by contrast, is nearly identical
 in the two seasons (Fig. 5b): the column moistening is the direct,
 quasi-passive thermodynamic response to the sustained heating, available on
 any background, whereas the vortex growth requires a basic state whose ITCZ
@@ -452,9 +458,10 @@ as barotropic-instability theory would insist.</p>
 <p><img alt="Fig. 5" src="_images/fig5_seasonal_timeseries.png" /></p>
 <p><em>Fig. 5: Seasonal control under identical Gaussian Deep <span class="math notranslate nohighlight">\(2.5 \mathrm{K} \cdot \mathrm{day^{-1}}\)</span>
 forcing, JAS versus DJF background. (a) Peak <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> versus
-iteration: explosive growth on the summer background, saturation without
-organization on the winter background. (b) Peak <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> versus iteration:
-nearly identical in the two seasons.</em></p>
+iteration: explosive growth into a four-vortex chain on the summer
+background; on the winter background, early saturation at a single vortex.
+(b) Peak <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> versus iteration: nearly identical in the two
+seasons.</em></p>
 <p>The forcing amplitude, by contrast, sets only where on a familiar curve the
 experiment sits — and the two response fields part company along it. An
 amplitude sweep at <span class="math notranslate nohighlight">\(0.5\)</span>, <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(2.5\)</span>, <span class="math notranslate nohighlight">\(5\)</span>, and <span class="math notranslate nohighlight">\(10\ \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> (Appendix B.2)
@@ -615,15 +622,17 @@ profile projects most strongly of the four onto the external geopotential
 mode, exactly the reading this section rejects, and only <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span>
 exposes the low-level strip that <span class="math notranslate nohighlight">\(S\)</span> governs (the 500-hPa view of the same
 four runs, which follows yet a third functional — the column integral — is
-shown in Appendix B.4, Fig. B5).</p>
+shown in Appendix B.4, Fig. B12).</p>
 <p>An independent pair of experiments corroborates the boundary pathway in
 isolation. External-mode heating (EX, 1000–50 hPa) and boundary-layer
 heating (BL, 1000–700 hPa) both have zero interior gradient in the
 strip-building layer, so both force the strip through the surface sheet
 alone; with equal boundary amplitude the source <span class="math notranslate nohighlight">\(S\)</span> is identical, and the
 model produces closely similar 500-hPa height responses (Appendix B.5,
-Fig. B6), consistent with the classical external-mode projection argument
-discussed there.
+Fig. B13), consistent with the classical external-mode projection argument
+discussed there. Appendix B.6 thins the heated layer further, down to the
+2-m temperature alone, examines how far that equivalence extends, and tests
+whether it transfers across operator time steps and across models.
 We note for completeness that a full-column
 external-mode projection of the heating — integrating
 <span class="math notranslate nohighlight">\(-\partial Q/\partial z\)</span> from surface to top — is <em>not</em> the controlling
@@ -648,13 +657,14 @@ The robust separations in the panels — the sine profiles above uniform,
 Stratiform switched off — are the separations of the low-level PV source
 <span class="math notranslate nohighlight">\(S\)</span>; the Deep–Shallow pair order lies within single-run variability
 (Section 2.6). The companion 500-hPa comparison of the same four runs, and
-the EX/BL boundary-pathway pair, are in Appendix B.4–B.5.</em></p>
+the EX/BL boundary-pathway pair and its depth ladder, are in
+Appendix B.4–B.7.</em></p>
 </section>
 <section id="mechanism-denial-the-windmoisture-coupling-is-necessary">
 <h2>3.5 Mechanism denial: the wind–moisture coupling is necessary<a class="headerlink" href="#mechanism-denial-the-windmoisture-coupling-is-necessary" title="Link to this heading">#</a></h2>
 <p>The four-step suite factors the growth into its pathways (Fig. 7).</p>
-<p>The moisture-locking experiment gives the sharpest verdict. With the
-perturbation moisture zeroed at every step (Step 2), the identical heating
+<p>The moisture-denial experiment gives the sharpest verdict. With the
+perturbation moisture zeroed at every step (<span class="math notranslate nohighlight">\(q' \equiv 0\)</span>; Step 2), the identical heating
 produces almost no vortex growth: the peak perturbation vorticity reaches
 only <span class="math notranslate nohighlight">\(\approx 5.5 \times 10^{-5}\ \mathrm{s^{-1}}\)</span>, a suppression of roughly
 <span class="math notranslate nohighlight">\(94\%\)</span> relative to the standard run. Denying the model its moisture anomaly
@@ -666,10 +676,17 @@ moisture field can excite the instability without its accompanying winds:
 the model spins up a vigorous vortex response from moisture alone, reaching
 <span class="math notranslate nohighlight">\(\zeta' \approx 79 \times 10^{-5}\ \mathrm{s^{-1}}\)</span> within nine iterations —
 comparable in amplitude to the standard run, and earlier, since the
-experiment begins from a mature moisture seed. The learned coupling thus
+experiment begins from a mature moisture seed. The correspondence is
+structural, not merely one of amplitude: tracking the Step 3 vortices by eye
+recovers the same four-vortex chain at essentially the same longitudes as the
+standard run (day 13: <span class="math notranslate nohighlight">\(149\)</span>, <span class="math notranslate nohighlight">\(170\)</span>, <span class="math notranslate nohighlight">\(192\)</span>, <span class="math notranslate nohighlight">\(210^\circ\mathrm{E}\)</span>, against
+<span class="math notranslate nohighlight">\(147\)</span>, <span class="math notranslate nohighlight">\(165\)</span>–<span class="math notranslate nohighlight">\(173\)</span>, <span class="math notranslate nohighlight">\(191\)</span>, <span class="math notranslate nohighlight">\(211^\circ\mathrm{E}\)</span> in Step 1). A mature moisture
+anomaly, released with no forcing and no perturbation winds, thus selects the
+same unstable mode as the sustained heating does. The learned coupling thus
 operates in both directions: winds build moisture (Step 1 vs. 2), and
-moisture builds winds (Step 3). Finally, locking the winds while sustaining
-the moisture source (Step 4) isolates the moisture evolution with the
+moisture builds winds (Step 3). Finally, holding the perturbation winds at
+zero while sustaining
+the moisture source (<span class="math notranslate nohighlight">\(u' = v' \equiv 0\)</span>; Step 4) isolates the moisture evolution with the
 dynamical feedback denied: the column moisture then accumulates steadily
 (to <span class="math notranslate nohighlight">\(\approx 53\ \mathrm{mm}\)</span> by day 16) without ever organizing into vortices —
 moisture alone, denied its winds, is inert.
@@ -681,10 +698,12 @@ requiring an order of magnitude larger amplitude for a comparable response,
 a model contrast we return to in Section 4.</p>
 <p><img alt="Fig. 7" src="_images/fig7_steps_overlay.png" /></p>
 <p><em>Fig. 7: The four-step mechanism-denial suite (Pangu, JAS background, 24-h
-operator). (a) Peak <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> versus iteration: moisture-locking
-(Step 2) suppresses the growth almost entirely, while a moisture-only
-initialization (Step 3) excites it. (b) Peak <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> versus iteration: the
-wind-locked run (Step 4) accumulates moisture steadily without ever
+operator); legend entries name the constraint each step imposes on the
+perturbation. (a) Peak <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> versus iteration: denying the
+perturbation moisture (<span class="math notranslate nohighlight">\(q' \equiv 0\)</span>, Step 2) suppresses the growth almost
+entirely, while a moisture-only initialization (Step 3) excites it.
+(b) Peak <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span> versus iteration: with the perturbation winds held
+at zero (<span class="math notranslate nohighlight">\(u' = v' \equiv 0\)</span>, Step 4) moisture accumulates steadily without ever
 organizing.</em></p>
 </section>
 <section id="sensitivity-to-the-operator-time-step-24-h-versus-6-h">
@@ -693,11 +712,20 @@ organizing.</em></p>
 applications per nominal day, forcing scaled to +0.625 K per step, sustained
 as in the 24-h run) yields a visibly noisier evolution: the vorticity band
 and a subsequent roll-up are present, but embedded in filamentary,
-land-anchored, high-frequency clutter absent from the 24-h run, and the
-discrete four-vortex chain never emerges as cleanly (Fig. 8). The peak
+land-anchored, high-frequency clutter absent from the 24-h run (Fig. 8).
+The breakdown itself, however, survives the change of time step. Tracking the
+vortex centres by eye, as for the 24-h run, the 6-h chain also resolves into
+four discrete vortices by nominal day 11. What changes is their <em>arrangement</em>
+and their <em>timing</em>. The 24-h vortices straddle the heating centre, spread
+evenly along the strip at <span class="math notranslate nohighlight">\(147\)</span>, <span class="math notranslate nohighlight">\(161\)</span>, <span class="math notranslate nohighlight">\(173\)</span> and <span class="math notranslate nohighlight">\(188^\circ\mathrm{E}\)</span> on day
+12; the 6-h vortices instead form two clusters on the flanks — a western pair
+near <span class="math notranslate nohighlight">\(138\)</span> and <span class="math notranslate nohighlight">\(155^\circ\mathrm{E}\)</span> and an eastern pair near <span class="math notranslate nohighlight">\(241\)</span> and
+<span class="math notranslate nohighlight">\(252^\circ\mathrm{E}\)</span> — leaving the centre of the strip
+(<span class="math notranslate nohighlight">\(195^\circ\mathrm{E}\)</span>) as an unbroken filamentary wave train, with the
+eastern pair leading the western pair by about three days. The peak
 amplitudes are also inflated ( <span class="math notranslate nohighlight">\(\zeta' \approx 101\)</span> vs. <span class="math notranslate nohighlight">\(89 \times 10^{-5}\
-\mathrm{s^{-1}}\)</span> ; <span class="math notranslate nohighlight">\(\mathrm{TCWV}' \approx 77\)</span> vs. <span class="math notranslate nohighlight">\(48\ \mathrm{mm}\)</span> ), the moisture field
-especially.</p>
+\mathrm{s^{-1}}\)</span> ; <span class="math notranslate nohighlight">\(\mathrm{TCWV}' \approx 74\)</span> vs. <span class="math notranslate nohighlight">\(46\ \mathrm{mm}\)</span> at the tracked vortex
+centres), the moisture field especially.</p>
 <p>We emphasize at the outset what this difference is <em>not</em>. Pangu’s inputs
 contain no solar zenith angle, no top-of-atmosphere radiation, and no clock
 (Section 2.1); the operator cannot “know what time it is,” so naive
@@ -726,14 +754,20 @@ chain, independent of any diurnal consideration.</p></li>
 </ol>
 <p>Both mechanisms predict exactly what is observed: excess high-frequency
 variance, preferentially anchored to land, superposed on an otherwise
-similar breakdown. For the purposes of this study the 24-h operator is
-therefore the cleaner instrument, and all headline results use it.</p>
+similar breakdown. The physical conclusion of this paper — that the heated
+strip breaks down into a chain of discrete vortices, and that the breakdown is
+moist — is therefore not an artifact of the 24-h time step. For the purposes
+of this study the 24-h operator is nonetheless the cleaner instrument, since
+its vortex chain is unambiguous without hand tracking, and all headline
+results use it.</p>
 <p><img alt="Fig. 8" src="_images/fig8_6h_vs_24h_day12.png" /></p>
 <p><em>Fig. 8: <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> at nominal day 12 under identical sustained Gaussian
 Deep <span class="math notranslate nohighlight">\(2.5 \mathrm{K} \cdot \mathrm{day^{-1}}\)</span> forcing. (a) The 24-h operator: four discrete vortices
-along the strip. (b) The 6-h operator: a noisier field with filamentary,
-land-anchored clutter and no clean vortex chain. Full snapshot panels for
-both runs are in Appendix D.</em></p>
+spread evenly along the strip. (b) The 6-h operator: four vortices again, but
+clustered on the flanks of the heating and embedded in filamentary,
+land-anchored clutter, with the centre of the strip left unbroken. Full
+snapshot panels for both runs, in both <span class="math notranslate nohighlight">\(\zeta'_{850}\)</span> and <span class="math notranslate nohighlight">\(\mathrm{TCWV}'\)</span>,
+together with the corresponding FCNv2 6-h experiment, are in Appendix D.</em></p>
 </section>
 <section id="an-observed-counterpart-the-november-2024-quadruple-typhoon-event">
 <h2>3.7 An observed counterpart: the November 2024 quadruple-typhoon event<a class="headerlink" href="#an-observed-counterpart-the-november-2024-quadruple-typhoon-event" title="Link to this heading">#</a></h2>

@@ -27,7 +27,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-RUN = os.path.join(ROOT, "outputs/JAS/step1_pangu_JAS_Deep_2.5Kday")
+RUN = os.path.join(ROOT, "outputs/JAS/pangu24_Deep_2.5Kday_gauss/step1")
 CSV = os.path.join(RUN, "tracking", "eye_snapped.csv")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig4b_timeseries.png")
 

@@ -124,6 +124,9 @@ construction 命中），但正文表格 Deep 列標 "(calibration)"，並明寫
 EX vs BL 等價實驗沒有作廢，反而換了更穩的地基：兩者在生成層的內部梯度
 都是 0、Q_B 相等 → S 相等 → 反應相似 —— 它是**邊界通道**存在的乾淨證明，
 與「uniform 居中」互為佐證。
+（⚠ 2026-07-23：附錄圖已全部重新連號，下面這段沿用的是舊編號 ——
+現在 Fig. B5 → **Fig. B11**、Fig. B6 → **Fig. B12**，並新增 §B.6 的
+Fig. B13（BL 厚度階梯）。對應表見 paper/FIGURES_TODO.md。）
 （**Fig 6 已改版**：正文 Fig 6 現在是四 profile 的 ζ′₈₅₀ day-12 比較圖
 `exbl_evolution_Deep_Sha_Uni_Str/profiles4_vort850_day12.png`——直接畫出 S 的排序；
 舊的 EX/BL 500z 圖已正式編為附錄 B.5（Fig. B6，day12.png，含垂直模態投影公式
